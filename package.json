@@ -14,7 +14,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "standard && tape test.js && tsd"
+    "test": "standard && tape test.js test-property.mjs && tsd"
   },
   "keywords": [
     "postgres",
@@ -23,6 +23,7 @@
   ],
   "dependencies": {},
   "devDependencies": {
+    "@hegeldev/hegel": "^0.6.7",
     "standard": "^17.0.0",
     "tape": "^5.0.0",
     "tsd": "^0.33.0"
