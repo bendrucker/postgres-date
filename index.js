@@ -274,7 +274,9 @@ class PGDateParser {
     } else {
       jsDate = new Date(date.year, date.month, date.day, time.hours, time.minutes, time.seconds, time.milliseconds)
       if (date.year <= 99 && date.year >= -99) {
-        jsDate.setFullYear(date.year)
+        // the constructor maps years 0-99 to 1900-1999, where a DST transition can shift the local time
+        jsDate.setFullYear(date.year, date.month, date.day)
+        jsDate.setHours(time.hours, time.minutes, time.seconds, time.milliseconds)
       }
     }
 
