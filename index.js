@@ -265,7 +265,7 @@ class PGDateParser {
       )
 
       if (date.year <= 99 && date.year >= -99) {
-        jsDate.setUTCFullYear(date.year)
+        jsDate.setUTCFullYear(date.year, date.month, date.day)
       }
 
       if (tzOffset !== 0) {

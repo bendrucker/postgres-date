@@ -132,8 +132,6 @@ test('timestamptz output parses to the instant it names', function (t) {
   hegel.test((tc) => {
     const fields = { ...dateFields(tc, tc.draw(years(294276))), ...timeFields(tc) }
     const offset = tc.draw(offsets)
-    // Feb 29 of 1 BC comes back as Mar 1: fixed by #45
-    tc.assume(!(fields.year === 0 && fields.month === 2 && fields.day === 29))
     const wallClock = utcTime(fields)
     const instant = wallClock - offset * 1000
     // A wall-clock time past the Date range with an offset that brings the instant back inside it
