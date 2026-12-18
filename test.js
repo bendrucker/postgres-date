@@ -120,3 +120,35 @@ test('date parser', function (t) {
 
   t.end()
 })
+
+test('local times in years 0-99 ignore DST transitions in 1900-1999', function (t) {
+  function fields (date) {
+    return [date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes()]
+  }
+
+  withTimeZone('America/New_York', () => {
+    // 1976-04-25 02:30 did not exist in New York, but 0076-04-25 02:30 did
+    t.deepEqual(fields(parse('0076-04-25 02:30:00')), [76, 3, 25, 2, 30], 'hour inside a 19xx DST gap')
+  })
+
+  withTimeZone('Pacific/Kwajalein', () => {
+    // Kwajalein skipped 1993-08-21 when it moved across the date line
+    t.deepEqual(fields(parse('0093-08-21 12:00:00')), [93, 7, 21, 12, 0], 'day skipped in 19xx')
+  })
+
+  t.end()
+})
+
+function withTimeZone (timeZone, fn) {
+  const original = process.env.TZ
+  process.env.TZ = timeZone
+  try {
+    fn()
+  } finally {
+    if (original === undefined) {
+      delete process.env.TZ
+    } else {
+      process.env.TZ = original
+    }
+  }
+}
